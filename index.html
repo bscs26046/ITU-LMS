@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ITU Learn | Learning Management System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="ITU Learn home">
+      <span class="brand-mark">IU</span>
+      <span>ITU <strong>LEARN</strong><small>Learning Management System</small></span>
+    </a>
+    <div id="account-area" class="account-area hidden">
+      <span id="user-email" class="user-email"></span>
+      <button id="logout-btn" class="button button-outline">Log out</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="auth-section" class="auth-layout">
+      <div class="auth-intro">
+        <p class="eyebrow">INFORMATION TECHNOLOGY UNIVERSITY</p>
+        <h1>Your learning,<br><span>all in one place.</span></h1>
+        <p>Access your courses, keep track of assignments, and stay organised throughout the semester.</p>
+        <div class="auth-note">A student-developed academic project for ITU.</div>
+      </div>
+      <div class="panel auth-panel">
+        <div class="auth-tabs">
+          <button id="login-tab" class="tab active" type="button">Log in</button>
+          <button id="register-tab" class="tab" type="button">Create account</button>
+        </div>
+        <h2 id="auth-title">Welcome back</h2>
+        <p id="auth-description" class="muted">Log in to continue to your dashboard.</p>
+        <form id="auth-form">
+          <label for="auth-email">Email address</label>
+          <input id="auth-email" type="email" placeholder="you@example.com" autocomplete="email" required>
+          <label for="auth-password">Password</label>
+          <input id="auth-password" type="password" placeholder="At least 6 characters" minlength="6" autocomplete="current-password" required>
+          <button id="auth-submit" class="button button-primary full-width" type="submit">Log in</button>
+        </form>
+        <p id="auth-message" class="message" role="status"></p>
+      </div>
+    </section>
+
+    <section id="app-section" class="app-layout hidden">
+      <aside class="sidebar">
+        <p class="sidebar-label">MENU</p>
+        <button class="nav-link active" data-page="dashboard">▦ <span>Dashboard</span></button>
+        <button class="nav-link" data-page="courses">▤ <span>Courses</span></button>
+        <button class="nav-link" data-page="assignments">☷ <span>Assignments</span></button>
+        <div class="sidebar-bottom">
+          <span class="status-dot"></span> Connected to your account
+        </div>
+      </aside>
+
+      <div class="content">
+        <section id="dashboard-page" class="page">
+          <div class="page-heading">
+            <div><p class="eyebrow">YOUR ACADEMIC SPACE</p><h1>Dashboard</h1><p class="muted">Here is an overview of your learning activity.</p></div>
+          </div>
+          <div class="stats-grid">
+            <article class="stat-card"><span class="stat-icon">▤</span><p>Available courses</p><strong id="course-count">0</strong></article>
+            <article class="stat-card"><span class="stat-icon">☷</span><p>Total assignments</p><strong id="assignment-count">0</strong></article>
+            <article class="stat-card"><span class="stat-icon">✓</span><p>Completed by you</p><strong id="completed-count">0</strong></article>
+          </div>
+          <div class="section-heading"><div><h2>Upcoming assignments</h2><p class="muted">Your next deadlines.</p></div><button class="text-button" data-go="assignments">View all →</button></div>
+          <div id="dashboard-assignments" class="item-list"></div>
+          <div class="section-heading"><div><h2>Your courses</h2><p class="muted">Courses available in the LMS.</p></div><button class="text-button" data-go="courses">View all →</button></div>
+          <div id="dashboard-courses" class="course-grid"></div>
+        </section>
+
+        <section id="courses-page" class="page hidden">
+          <div class="page-heading"><div><p class="eyebrow">LEARNING MATERIAL</p><h1>Courses</h1><p class="muted">Explore and manage ITU courses.</p></div></div>
+          <div class="panel form-panel">
+            <h2>Add a course</h2>
+            <form id="course-form" class="form-grid">
+              <div><label for="course-name">Course name</label><input id="course-name" required maxlength="100" placeholder="e.g. Programming Fundamentals"></div>
+              <div><label for="course-code">Course code</label><input id="course-code" required maxlength="20" placeholder="e.g. CS101"></div>
+              <div><label for="course-instructor">Instructor name</label><input id="course-instructor" required maxlength="100" placeholder="Instructor name"></div>
+              <div class="wide"><label for="course-description">Description</label><textarea id="course-description" required maxlength="1000" rows="3" placeholder="Brief course description"></textarea></div>
+              <div class="wide"><button class="button button-primary" type="submit">＋ Add course</button><span id="course-message" class="inline-message"></span></div>
+            </form>
+          </div>
+          <div class="section-heading"><div><h2>Available courses</h2><p class="muted">Select a course to see its details and assignments.</p></div></div>
+          <div id="courses-list" class="course-grid"></div>
+        </section>
+
+        <section id="course-detail-page" class="page hidden">
+          <button id="back-courses" class="text-button back-button">← Back to courses</button>
+          <div id="course-detail"></div>
+        </section>
+
+        <section id="assignments-page" class="page hidden">
+          <div class="page-heading"><div><p class="eyebrow">STAY ON TRACK</p><h1>Assignments</h1><p class="muted">Create assignments and keep track of your progress.</p></div></div>
+          <div class="panel form-panel">
+            <h2>Create an assignment</h2>
+            <form id="assignment-form" class="form-grid">
+              <div><label for="assignment-title">Assignment title</label><input id="assignment-title" required maxlength="120" placeholder="e.g. Lab Task 1"></div>
+              <div><label for="assignment-course">Course</label><select id="assignment-course" required><option value="">Select a course</option></select></div>
+              <div class="wide"><label for="assignment-description">Description</label><textarea id="assignment-description" required maxlength="1500" rows="3" placeholder="What needs to be completed?"></textarea></div>
+              <div><label for="assignment-deadline">Deadline</label><input id="assignment-deadline" type="date" required></div>
+              <div class="form-align-end"><button class="button button-primary" type="submit">＋ Create assignment</button></div>
+              <div class="wide"><span id="assignment-message" class="inline-message"></span></div>
+            </form>
+          </div>
+          <div class="section-heading"><div><h2>All assignments</h2><p class="muted">Mark an assignment as completed when you finish it.</p></div></div>
+          <div id="assignments-list" class="item-list"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer>ITU Learn · Student-developed project · Not an official ITU system</footer>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
